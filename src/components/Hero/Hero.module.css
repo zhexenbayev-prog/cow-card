@@ -1,0 +1,292 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 64px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.badge {
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-accent);
+  background: var(--color-bg-secondary);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  width: fit-content;
+}
+
+.title {
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.nickname {
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.breed {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+.bio {
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+
+.tag {
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+
+.imageWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+.imagePlaceholder {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, var(--color-bg-secondary) 0%, #e8e4df 100%);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  overflow: visible;
+}
+
+.imagePlaceholder::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff);
+  background-size: 400% 400%;
+  border-radius: calc(var(--radius-lg) + 3px);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  animation: gradient 3s ease infinite;
+}
+
+.imagePlaceholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.emoji {
+  font-size: 10rem;
+  z-index: 1;
+  transition: all var(--transition-base);
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,0.2));
+}
+
+/* Glow effect */
+.glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(255, 107, 107, 0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+/* Ring effect */
+.ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  border: 3px solid transparent;
+  opacity: 0;
+  transition: all var(--transition-base);
+  pointer-events: none;
+}
+
+/* Particles */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  pointer-events: none;
+}
+
+/* Hover effects - ULTRA HYPE */
+.imagePlaceholder:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 
+    0 25px 80px rgba(255, 107, 107, 0.3),
+    0 0 100px rgba(254, 202, 87, 0.2),
+    inset 0 0 60px rgba(72, 219, 251, 0.1);
+}
+
+.imagePlaceholder:hover::before {
+  opacity: 1;
+}
+
+.imagePlaceholder:hover .emoji {
+  transform: scale(1.2) rotate(-5deg);
+  filter: drop-shadow(0 20px 60px rgba(255, 107, 107, 0.5));
+  animation: bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.imagePlaceholder:hover .glow {
+  opacity: 1;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.imagePlaceholder:hover .ring {
+  opacity: 1;
+  border-color: #ff6b6b;
+  animation: ringExpand 1s ease-out;
+}
+
+/* Particle explosion on hover */
+.imagePlaceholder:hover .particle {
+  opacity: 1;
+  animation: particleExplode 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* Generate particle positions in a circle */
+.particle:nth-child(1) { --angle: 0deg; --dist: 180px; }
+.particle:nth-child(2) { --angle: 30deg; --dist: 180px; }
+.particle:nth-child(3) { --angle: 60deg; --dist: 180px; }
+.particle:nth-child(4) { --angle: 90deg; --dist: 180px; }
+.particle:nth-child(5) { --angle: 120deg; --dist: 180px; }
+.particle:nth-child(6) { --angle: 150deg; --dist: 180px; }
+.particle:nth-child(7) { --angle: 180deg; --dist: 180px; }
+.particle:nth-child(8) { --angle: 210deg; --dist: 180px; }
+.particle:nth-child(9) { --angle: 240deg; --dist: 180px; }
+.particle:nth-child(10) { --angle: 270deg; --dist: 180px; }
+.particle:nth-child(11) { --angle: 300deg; --dist: 180px; }
+.particle:nth-child(12) { --angle: 330deg; --dist: 180px; }
+
+/* Animations */
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+@keyframes bounce {
+  0% { transform: scale(1.2) rotate(-5deg) translateY(0); }
+  50% { transform: scale(1.3) rotate(-5deg) translateY(-20px); }
+  100% { transform: scale(1.2) rotate(-5deg) translateY(0); }
+}
+
+@keyframes ringExpand {
+  0% { 
+    transform: scale(1); 
+    opacity: 1;
+    border-width: 3px;
+  }
+  100% { 
+    transform: scale(1.3); 
+    opacity: 0;
+    border-width: 0px;
+  }
+}
+
+@keyframes particleExplode {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: 
+      translate(
+        calc(cos(var(--angle)) * var(--dist)),
+        calc(sin(var(--angle)) * var(--dist))
+      ) 
+      scale(0) 
+      rotate(720deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .content {
+    align-items: center;
+  }
+
+  .badge {
+    margin: 0 auto;
+  }
+
+  .tags {
+    justify-content: center;
+  }
+
+  .imagePlaceholder {
+    width: 300px;
+    height: 300px;
+  }
+
+  .emoji {
+    font-size: 8rem;
+  }
+
+  .particle {
+    font-size: 1rem;
+  }
+}
